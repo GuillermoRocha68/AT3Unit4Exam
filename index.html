@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha’s English Class: Grade 8 Unit 4 Exam</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bright-blue: #00d4ff;
+            --correct-green: #10b981;
+            --wrong-red: #ef4444;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+        h1, h2, h3, .futuristic-text {
+            font-family: 'Orbitron', sans-serif;
+        }
+        .blue-outline {
+            border: 2px solid var(--bright-blue);
+            background-color: #1e293b;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+        .blue-outline:focus {
+            outline: none;
+            box-shadow: 0 0 12px rgba(0, 212, 255, 0.6);
+            border-color: #38bdf8;
+        }
+        .activity-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .activity-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .checkbox-container input:checked + div {
+            background-color: rgba(0, 212, 255, 0.2);
+            border-color: var(--bright-blue);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--bright-blue); }
+        
+        .correct-answer { border-color: var(--correct-green) !important; background-color: rgba(16, 185, 129, 0.1) !important; }
+        .wrong-answer { border-color: var(--wrong-red) !important; background-color: rgba(239, 68, 68, 0.1) !important; }
+        .explanation-text { color: #f87171; font-size: 0.875rem; margin-top: 0.5rem; display: none; }
+        .chart-bar { height: 100%; transition: width 1s ease-in-out; border-radius: 4px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-8 px-4">
+
+    <!-- Progress Bar -->
+    <div class="w-full max-w-4xl bg-slate-800 rounded-full h-2 mb-6 border border-slate-700">
+        <div id="progress-bar" class="bg-blue-400 h-2 rounded-full shadow-[0_0_10px_#00d4ff] transition-all duration-300" style="width: 0%"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="w-full max-w-4xl bg-slate-900 border border-slate-700 rounded-xl shadow-2xl overflow-hidden relative">
+        
+        <!-- Header -->
+        <div class="bg-slate-800 border-b border-blue-500 p-6 flex flex-col md:flex-row justify-between items-center gap-4 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#00d4ff] to-transparent opacity-50"></div>
+            <div>
+                <h1 class="text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#00d4ff] to-blue-500">
+                    Mr. Rocha’s English Class
+                </h1>
+                <h2 class="text-xl futuristic-text text-slate-300">Grade 8 Unit 4 Exam</h2>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+                <div class="flex flex-col">
+                    <label class="text-xs text-slate-400 mb-1">Student Name</label>
+                    <input type="text" id="student-name" placeholder="Enter your name" class="blue-outline rounded px-3 py-2 w-full">
+                </div>
+                <div class="flex flex-col relative">
+                    <label class="text-xs text-slate-400 mb-1">Date</label>
+                    <div class="relative">
+                        <i class="fas fa-calendar-alt absolute left-3 top-1/2 transform -translate-y-1/2 text-[#00d4ff] pointer-events-none z-10"></i>
+                        <input type="date" id="exam-date" class="blue-outline rounded pl-10 pr-3 py-2 w-full appearance-none relative z-0" style="color-scheme: dark;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-6 md:p-8" id="activities-container">
+
+            <!-- Intro Section (Index 0) -->
+            <div class="activity-section active" id="sec-0">
+                <h3 class="text-2xl futuristic-text text-[#00d4ff] mb-4">Welcome to the Unit 4 Exam</h3>
+                <p class="text-slate-300 mb-6 text-lg leading-relaxed">
+                    Please ensure you have filled out your name and selected the date at the top before starting. 
+                    This exam consists of 11 activities covering Listening, Reading, Writing, Vocabulary, and Grammar. 
+                    <br><br>
+                    You can check your answers in each section. Once checked, answers cannot be changed. 
+                    Points are deducted for incorrect answers in multiple-selection activities.
+                </p>
+                <div class="flex justify-end">
+                    <button onclick="nextSection()" class="bg-[#00d4ff] hover:bg-blue-500 text-slate-900 font-bold py-3 px-8 rounded shadow-[0_0_15px_rgba(0,212,255,0.4)] transition-all">Start Exam <i class="fas fa-arrow-right ml-2"></i></button>
+                </div>
+            </div>
+
+            <!-- Activity 1: Listening 1 (Index 1) -->
+            <div class="activity-section" id="sec-1">
+                <h3 class="text-xl futuristic-text text-[#00d4ff] mb-2">Activity 1: Listening Part 1</h3>
+                <p class="text-slate-300 mb-4">Listen to a conversation. Check the seven sentences that are true. <br><span class="text-sm text-slate-400">(+1 pt for correct, -1 pt for incorrect)</span></p>
+                
+                <!-- Image 1 Moved Here and Doubled in Size -->
+                <div class="w-full h-96 md:h-[32rem] bg-slate-800 overflow-hidden relative border-2 border-[#00d4ff] rounded flex justify-center items-center mb-6">
+                    <img src="image1.jpg" onerror="this.src='https://images.unsplash.com/photo-1456406644174-8ddd4cd52a06?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'" alt="Academic Header" class="w-full h-full object-contain opacity-80 hover:opacity-100 transition-opacity">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent pointer-events-none"></div>
+                </div>
+
+                <div class="bg-slate-800 p-4 rounded border border-slate-700 mb-6">
+                    <audio src="audio1.mp3" controls class="w-full blue-outline rounded" onplay="this.style.boxShadow='0 0 10px #00d4ff'"></audio>
+                </div>
+
+                <div class="space-y-3" id="act1-options">
+                    <!-- Options injected by JS or hardcoded -->
+                </div>
+                
+                <div class="mt-8 flex justify-between border-t border-slate-700 pt-6">
+                    <button onclick="prevSection()" class="px-6 py-2 rounded blue-outline hover:bg-slate-800"><i class="fas fa-arrow-left mr-2"></i> Back</button>
+                    <div class="space-x-4">
+                        <button onclick="checkActivity(1)" id="btn-check-1" class="px-6 py-2 rounded bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 transition-colors"><i class="fas fa-check-circle mr-2 text-green-400"></i> Check Answers</button>
+                        <button onclick="nextSection()" class="px-6 py-2 rounded bg-[#00d4ff] text-slate-900 font-bold shadow-[0_0_10px_rgba(0,212,255,0.4)]">Next <i class="fas fa-arrow-right ml-2"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 2: Listening 2 (Index 2) -->
+            <div class="activity-section" id="sec-2">
+                <h3 class="text-xl futuristic-text text-[#00d4ff] mb-2">Activity 2: Listening Part 2</h3>
+                <p class="text-slate-300 mb-4">Listen again. Choose the correct answers.</p>
+                
+                <div class="bg-slate-800 p-4 rounded border border-slate-700 mb-6">
+                    <audio src="audio1.mp3" controls class="w-full blue-outline rounded"></audio>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="act2-options">
+                    <!-- Injected via JS -->
+                </div>
+                
+                <div class="mt-8 flex justify-between border-t border-slate-700 pt-6">
+                    <button onclick="prevSection()" class="px-6 py-2 rounded blue-outline hover:bg-slate-800"><i class="fas fa-arrow-left mr-2"></i> Back</button>
+                    <div class="space-x-4">
+                        <button onclick="checkActivity(2)" id="btn-check-2" class="px-6 py-2 rounded bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 transition-colors"><i class="fas fa-check-circle mr-2 text-green-400"></i> Check Answers</button>
+                        <button onclick="nextSection()" class="px-6 py-2 rounded bg-[#00d4ff] text-slate-900 font-bold shadow-[0_0_10px_rgba(0,212,255,0.4)]">Next <i class="fas fa-arrow-right ml-2"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 3: Reading 1 (Index 3) -->
+            <div class="activity-section" id="sec-3">
+                <h3 class="text-xl futuristic-text text-[#00d4ff] mb-2">Activity 3: Reading Part 1</h3>
+                <p class="text-slate-300 mb-4">Read the article. Check the <b>eight</b> things that the writer talks about. <br><span class="text-sm text-slate-400">(+1 pt for correct, -1 pt for incorrect)</span></p>
+                
+                <div class="bg-slate-800 p-6 rounded border border-slate-700 mb-6 h-64 overflow-y-auto text-slate-300 text-sm leading-relaxed custom-scrollbar">
+                    <h4 class="text-lg text-white font-bold mb-2">Which is the right decision?</h4>
+                    <p class="mb-3">Every now and then, we have to make difficult decisions. For example, you might be faced with an ethical dilemma where there might be two or more possible choices, and none of them are “right.” We have to come to a decision, knowing that whatever we do creates further problems, never completely solving the original problem. Here are some examples. What would you do in these situations?</p>
+                    <p class="mb-3">Imagine that you are walking along a street one day and you see a wallet on the sidewalk. You can’t see anyone else around you, so you decide to pick it up. Inside, it contains a large amount of cash, along with a man’s name and address. You realize that the wallet belongs to one of the richest people in your country, who probably wouldn’t miss the money. The question is: do you send the wallet back, or is it ethical to do something else with it?</p>
+                    <p class="mb-3">You are on a small boat at sea. Suddenly, you see a person in the water who needs help. He’s far away, but he looks quite similar to a well-known criminal you’ve seen on the news. You can’t be sure, however. In the other direction, you can see someone else who needs help. You don’t recognize him, but he looks like he’s in serious trouble. You wish you had enough room in your boat for two more people, but there’s only space for one. What’s the right thing to do?</p>
+                    <p class="mb-3">Looking for a present for your friend, you find two boxes of chocolates: one for $5 and another for $30. They are very similar, except that the cheaper chocolates are made from an oil which is known to be unhealthy and that rainforests are cut down in order to make it. Your friend probably wouldn’t notice and would be grateful just to have a present. Which box would you buy?</p>
+                    <p>These examples of ethical dilemmas show that we often behave differently if we think no one is watching us, perhaps even cheating if we think we can get away with it. We often make decisions based on emotional responses rather than facts, or on what we believe to be good for us personally. This can have serious consequences if we find ourselves in positions of power – if we become politicians or doctors, for example, who have to try and make the “right” decision every day.</p>
+                </div>
+
+                <div class="space-y-3" id="act3-options"></div>
+                
+                <div class="mt-8 flex justify-between border-t border-slate-700 pt-6">
+                    <button onclick="prevSection()" class="px-6 py-2 rounded blue-outline hover:bg-slate-800"><i class="fas fa-arrow-left mr-2"></i> Back</button>
+                    <div class="space-x-4">
+                        <button onclick="checkActivity(3)" id="btn-check-3" class="px-6 py-2 rounded bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 transition-colors"><i class="fas fa-check-circle mr-2 text-green-400"></i> Check Answers</button>
+                        <button onclick="nextSection()" class="px-6 py-2 rounded bg-[#00d4ff] text-slate-900 font-bold shadow-[0_0_10px_rgba(0,212,255,0.4)]">Next <i class="fas fa-arrow-right ml-2"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 4: Reading 2 (Index 4) -->
+            <div class="activity-section" id="sec-4">
+                <h3 class="text-xl futuristic-text text-[#00d4ff] mb-2">Activity 4: Reading Part 2</h3>
+                
+                <button onclick="toggleReadingText()" class="mb-4 px-4 py-2 bg-slate-700 text-white rounded blue-outline hover:bg-slate-600 text-sm"><i class="fas fa-book-open mr-2"></i> Show/Hide Reading Text</button>
+                
+                <div id="reading-text-collapsible" class="hidden bg-slate-800 p-6 rounded border border-slate-700 mb-6 text-slate-300 text-sm leading-relaxed">
+                    <!-- Text omitted for brevity, same as above -->
+                    <h4 class="text-lg text-white font-bold mb-2">Which is the right decision?</h4>
+                    <p class="mb-2">Every now and then, we have to make difficult decisions. For example, you might be faced with an ethical dilemma... [Text matches Activity 3]</p>
+                    <p class="mb-2">Imagine that you are walking along a street one day and you see a wallet on the sidewalk... </p>
+                    <p class="mb-2">You are on a small boat at sea. Suddenly, you see a person in the water... </p>
+                    <p class="mb-2">Looking for a present for your friend, you find two boxes of chocolates... </p>
+                    <p>These examples of ethical dilemmas show that we often behave differently... </p>
+                </div>
+
+                <p class="text-slate-300 mb-4 font-bold">Read the article again. Mark the sentences T (true), F (false), or DS (doesn’t say).</p>
+                
+                <div class="space-y-4" id="act4-options"></div>
+                
+                <div class="mt-8 flex justify-between border-t border-slate-700 pt-6">
+                    <button onclick="prevSection()" class="px-6 py-2 rounded blue-outline hover:bg-slate-800"><i class="fas fa-arrow-left mr-2"></i> Back</button>
+                    <div class="space-x-4">
+                        <button onclick="checkActivity(4)" id="btn-check-4" class="px-6 py-2 rounded bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 transition-colors"><i class="fas fa-check-circle mr-2 text-green-400"></i> Check Answers</button>
+                        <button onclick="nextSection()" class="px-6 py-2 rounded bg-[#00d4ff] text-slate-900 font-bold shadow-[0_0_10px_rgba(0,212,255,0.4)]">Next <i class="fas fa-arrow-right ml-2"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 5: Writing (Index 5) -->
+            <div class="activity-section" id="sec-5">
+                <h3 class="text-xl futuristic-text text-[#00d4ff] mb-2">Activity 5: Writing</h3>
+                <p class="text-slate-300 mb-4">Your friend has sent you an email regarding a difficult choice. Write a reply (150–180 words), giving your friend some advice.</p>
+                
+                <div class="flex flex-col gap-6 mb-6">
+                    <div class="w-full bg-slate-800 p-4 rounded border border-slate-700">
+                        <h4 class="text-white font-bold mb-2"><i class="fas fa-envelope text-blue-400 mr-2"></i> Use the questions below to help you:</h4>
+                        <ul class="list-disc list-inside text-slate-300 space-y-2 ml-2">
+                            <li>What do you think your friend should do?</li>
+                            <li>What would you have done in this situation?</li>
+                            <li>What would you do next?</li>
+                        </ul>
+                    </div>
+                    <div class="w-full flex justify-center bg-slate-900 rounded p-2 border border-slate-700">
+                        <img src="image3.jpg" onerror="this.src='https://images.unsplash.com/photo-1516321497487-e288fb19713f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'" alt="Writing Prompt Image" class="max-w-full h-auto max-h-[40rem] object-contain rounded border-2 border-blue-500 shadow-[0_0_8px_#00d4ff]">
+                    </div>
+                </div>
+
+                <div class="w-full relative">
+                    <textarea id="act5-textarea" rows="8" class="w-full blue-outline rounded p-4 text-white bg-slate-800 focus:bg-slate-700" placeholder="Type your 150-180 word reply here..."></textarea>
+                    <div class="absolute bottom-3 right-3 text-xs text-slate-400 font-mono" id="word-count">0 words</div>
+                </div>
+                <div id="act5-feedback" class="explanation-text"></div>
+                
+                <div class="mt-8 flex justify-between border-t border-slate-700 pt-6">
+                    <button onclick="prevSection()" class="px-6 py-2 rounded blue-outline hover:bg-slate-800"><i class="fas fa-arrow-left mr-2"></i> Back</button>
+                    <div class="space-x-4">
+                        <button onclick="checkActivity(5)" id="btn-check-5" class="px-6 py-2 rounded bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 transition-colors"><i class="fas fa-check-circle mr-2 text-green-400"></i> Check & Grade</button>
+                        <button onclick="nextSection()" class="px-6 py-2 rounded bg-[#00d4ff] text-slate-900 font-bold shadow-[0_0_10px_rgba(0,212,255,0.4)]">Next <i class="fas fa-arrow-right ml-2"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 6: Vocab 1 (Index 6) -->
+            <div class="activity-section" id="sec-6">
+                <h3 class="text-xl futuristic-text text-[#00d4ff] mb-2">Activity 6: Vocabulary Part 1</h3>
+                <p class="text-slate-300 mb-6">Select the correct words from the dropdown menus to complete the sentences.</p>
+                
+                <div class="space-y-6 text-lg text-slate-200" id="act6-options"></div>
+                
+                <div class="mt-8 flex justify-between border-t border-slate-700 pt-6">
+                    <button onclick="prevSection()" class="px-6 py-2 rounded blue-outline hover:bg-slate-800"><i class="fas fa-arrow-left mr-2"></i> Back</button>
+                    <div class="space-x-4">
+                        <button onclick="checkActivity(6)" id="btn-check-6" class="px-6 py-2 rounded bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 transition-colors"><i class="fas fa-check-circle mr-2 text-green-400"></i> Check Answers</button>
+                        <button onclick="nextSection()" class="px-6 py-2 rounded bg-[#00d4ff] text-slate-900 font-bold shadow-[0_0_10px_rgba(0,212,255,0.4)]">Next <i class="fas fa-arrow-right ml-2"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 7: Vocab 2 (Index 7) -->
+            <div class="activity-section" id="sec-7">
+                <h3 class="text-xl futuristic-text text-[#00d4ff] mb-2">Activity 7: Vocabulary Part 2</h3>
+                <p class="text-slate-300 mb-4">Complete the conversation with the words in the list.</p>
+                
+                <div class="bg-slate-800 p-4 rounded border border-blue-400 mb-6 flex justify-center gap-4 flex-wrap text-cyan-300 font-mono text-sm shadow-[0_0_8px_rgba(0,212,255,0.2)]">
+                    <span>reconsidering</span> | <span>wrong</span> | <span>thought</span> | <span>right</span> | <span>come</span>
+                </div>
+
+                <div class="bg-slate-800 p-6 rounded border border-slate-700 space-y-6 text-lg text-slate-200" id="act7-options">
+                    <!-- Dialogue injected here -->
+                </div>
+                
+                <div class="mt-8 flex justify-between border-t border-slate-700 pt-6">
+                    <button onclick="prevSection()" class="px-6 py-2 rounded blue-outline hover:bg-slate-800"><i class="fas fa-arrow-left mr-2"></i> Back</button>
+                    <div class="space-x-4">
+                        <button onclick="checkActivity(7)" id="btn-check-7" class="px-6 py-2 rounded bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 transition-colors"><i class="fas fa-check-circle mr-2 text-green-400"></i> Check Answers</button>
+                        <button onclick="nextSection()" class="px-6 py-2 rounded bg-[#00d4ff] text-slate-900 font-bold shadow-[0_0_10px_rgba(0,212,255,0.4)]">Next <i class="fas fa-arrow-right ml-2"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 8: Vocab 3 (Index 8) -->
+            <div class="activity-section" id="sec-8">
+                <h3 class="text-xl futuristic-text text-[#00d4ff] mb-2">Activity 8: Vocabulary Part 3</h3>
+                <p class="text-slate-300 mb-6">Rewrite the sentences with <i>now</i> or a phrase with <i>now</i>. Type your answer in the box.</p>
+                
+                <div class="space-y-6" id="act8-options"></div>
+                
+                <div class="mt-8 flex justify-between border-t border-slate-700 pt-6">
+                    <button onclick="prevSection()" class="px-6 py-2 rounded blue-outline hover:bg-slate-800"><i class="fas fa-arrow-left mr-2"></i> Back</button>
+                    <div class="space-x-4">
+                        <button onclick="checkActivity(8)" id="btn-check-8" class="px-6 py-2 rounded bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 transition-colors"><i class="fas fa-check-circle mr-2 text-green-400"></i> Check Answers</button>
+                        <button onclick="nextSection()" class="px-6 py-2 rounded bg-[#00d4ff] text-slate-900 font-bold shadow-[0_0_10px_rgba(0,212,255,0.4)]">Next <i class="fas fa-arrow-right ml-2"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 9: Grammar 1 (Index 9) -->
+            <div class="activity-section" id="sec-9">
+                <h3 class="text-xl futuristic-text text-[#00d4ff] mb-2">Activity 9: Grammar Part 1</h3>
+                <p class="text-slate-300 mb-6">Select the correct words to complete the dialogue.</p>
+                
+                <div class="bg-slate-800 p-6 rounded border border-slate-700 space-y-6 text-lg text-slate-200" id="act9-options"></div>
+                
+                <div class="mt-8 flex justify-between border-t border-slate-700 pt-6">
+                    <button onclick="prevSection()" class="px-6 py-2 rounded blue-outline hover:bg-slate-800"><i class="fas fa-arrow-left mr-2"></i> Back</button>
+                    <div class="space-x-4">
+                        <button onclick="checkActivity(9)" id="btn-check-9" class="px-6 py-2 rounded bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 transition-colors"><i class="fas fa-check-circle mr-2 text-green-400"></i> Check Answers</button>
+                        <button onclick="nextSection()" class="px-6 py-2 rounded bg-[#00d4ff] text-slate-900 font-bold shadow-[0_0_10px_rgba(0,212,255,0.4)]">Next <i class="fas fa-arrow-right ml-2"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 10: Grammar 2 (Index 10) -->
+            <div class="activity-section" id="sec-10">
+                <h3 class="text-xl futuristic-text text-[#00d4ff] mb-2">Activity 10: Grammar Part 2</h3>
+                <p class="text-slate-300 mb-6">Select the correct words from the options provided.</p>
+                
+                <div class="space-y-6 text-lg text-slate-200" id="act10-options"></div>
+                
+                <div class="mt-8 flex justify-between border-t border-slate-700 pt-6">
+                    <button onclick="prevSection()" class="px-6 py-2 rounded blue-outline hover:bg-slate-800"><i class="fas fa-arrow-left mr-2"></i> Back</button>
+                    <div class="space-x-4">
+                        <button onclick="checkActivity(10)" id="btn-check-10" class="px-6 py-2 rounded bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 transition-colors"><i class="fas fa-check-circle mr-2 text-green-400"></i> Check Answers</button>
+                        <button onclick="nextSection()" class="px-6 py-2 rounded bg-[#00d4ff] text-slate-900 font-bold shadow-[0_0_10px_rgba(0,212,255,0.4)]">Next <i class="fas fa-arrow-right ml-2"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 11: Grammar 3 (Index 11) -->
+            <div class="activity-section" id="sec-11">
+                <h3 class="text-xl futuristic-text text-[#00d4ff] mb-2">Activity 11: Grammar Part 3</h3>
+                <p class="text-slate-300 mb-6">Complete the sentences with the correct form of the verbs in parenthesis.</p>
+                
+                <div class="space-y-6 text-lg text-slate-200" id="act11-options"></div>
+                
+                <div class="mt-8 flex justify-between border-t border-slate-700 pt-6">
+                    <button onclick="prevSection()" class="px-6 py-2 rounded blue-outline hover:bg-slate-800"><i class="fas fa-arrow-left mr-2"></i> Back</button>
+                    <div class="space-x-4">
+                        <button onclick="checkActivity(11)" id="btn-check-11" class="px-6 py-2 rounded bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 transition-colors"><i class="fas fa-check-circle mr-2 text-green-400"></i> Check Answers</button>
+                        <button onclick="submitExam()" class="px-8 py-2 rounded bg-green-500 hover:bg-green-400 text-white font-bold shadow-[0_0_15px_rgba(16,185,129,0.5)]">Submit Exam <i class="fas fa-flag-checkered ml-2"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section (Index 12) -->
+            <div class="activity-section" id="sec-12">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl futuristic-text text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-[#00d4ff] mb-2">Exam Results</h2>
+                    <p class="text-slate-300 text-lg" id="results-name-date"></p>
+                    <div class="inline-block mt-4 p-4 rounded-full border-4 border-[#00d4ff] shadow-[0_0_20px_rgba(0,212,255,0.5)]">
+                        <span class="text-4xl font-bold text-white" id="total-score-display">0/0</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+                        <h3 class="text-xl text-white mb-4 border-b border-slate-600 pb-2"><i class="fas fa-chart-bar text-blue-400 mr-2"></i> Performance Breakdown</h3>
+                        <div id="charts-container" class="space-y-4">
+                            <!-- Injected Charts -->
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+                        <h3 class="text-xl text-white mb-4 border-b border-slate-600 pb-2"><i class="fas fa-lightbulb text-yellow-400 mr-2"></i> Specific Recommendations</h3>
+                        <ul id="recommendations-list" class="space-y-3 text-sm text-slate-300 list-disc list-inside">
+                            <!-- Injected Recommendations -->
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="flex justify-center mt-8">
+                    <button onclick="reviewExam()" class="px-8 py-3 rounded blue-outline hover:bg-slate-800 text-lg shadow-[0_0_10px_rgba(0,212,255,0.3)]"><i class="fas fa-search mr-2"></i> Review Activities</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+<script>
+    // --- Data & Config ---
+    const TOTAL_SECTIONS = 12; // 0 to 12
+    let currentSection = 0;
+    
+    const state = {
+        name: '', date: '',
+        scores: {
+            act1: { earned: 0, max: 7, checked: false },
+            act2: { earned: 0, max: 8, checked: false },
+            act3: { earned: 0, max: 8, checked: false },
+            act4: { earned: 0, max: 7, checked: false },
+            act5: { earned: 0, max: 20, checked: false },
+            act6: { earned: 0, max: 5, checked: false },
+            act7: { earned: 0, max: 5, checked: false },
+            act8: { earned: 0, max: 10, checked: false },
+            act9: { earned: 0, max: 10, checked: false },
+            act10: { earned: 0, max: 5, checked: false },
+            act11: { earned: 0, max: 10, checked: false }
+        }
+    };
+
+    const questions = {
+        act1: [
+            { id: 1, text: "1 The two people are discussing something that didn’t really happen.", correct: true, explain: "Correct. They are imagining a scenario." },
+            { id: 2, text: "2 The girl asks the boy to imagine that a man took a lot of money.", correct: true, explain: "Correct. She sets up a hypothetical bank robbery." },
+            { id: 3, text: "3 The man is a friend of the boy’s parents.", correct: true, explain: "Correct. The dialogue specifies the man is a family friend." },
+            { id: 4, text: "4 There were lots of people in the street.", correct: false, explain: "Incorrect. The street was empty in the imagined scenario." },
+            { id: 5, text: "5 The boy sees the man’s face.", correct: true, explain: "Correct. He identifies the man because he saw his face clearly." },
+            { id: 6, text: "6 The man who robbed the bank works for a hospital.", correct: true, explain: "Correct. He is stated to be working for a hospital." },
+            { id: 7, text: "7 The hospital is for sick children.", correct: true, explain: "Correct. The money goes to a children's hospital." },
+            { id: 8, text: "8 The police might want to talk to the boy.", correct: true, explain: "Correct. Because he was a witness to the event." },
+            { id: 9, text: "9 The hospital has a lot of money.", correct: false, explain: "Incorrect. The hospital is underfunded, which is why the man stole." }
+        ],
+        act2: [
+            { q: "1 The girl wants the boy to", opts: ["A think about a problem.", "B tell the truth.", "C say what he did in class today."], ans: "A", exp: "She is presenting an ethical dilemma for him to think about." },
+            { q: "2 She asks him to say what he", opts: ["A did.", "B would have done.", "C would do."], ans: "C", exp: "The dilemma is hypothetical about the present/future (would do)." },
+            { q: "3 At first, the boy says he", opts: ["A would stop the robber.", "B wouldn’t stop the robber.", "C can’t stop the robber."], ans: "A", exp: "His initial reaction is to prevent the crime." },
+            { q: "4 Next, he says he", opts: ["A would stop the robber.", "B wouldn’t stop the robber.", "C ought to stop the robber."], ans: "B", exp: "After hearing about the hospital, he changes his mind." },
+            { q: "5 The boy wouldn’t want the", opts: ["A hospital to get any money.", "B man to work for a hospital.", "C hospital to get no money."], ans: "C", exp: "He feels sympathetic toward the sick children." },
+            { q: "6 The boy wishes", opts: ["A he’d seen the crime.", "B he hadn’t seen the crime.", "C he’d caught the robber."], ans: "B", exp: "Witnessing it puts him in a difficult position." },
+            { q: "7 Finally, the boy says he would", opts: ["A hide the truth.", "B tell the truth.", "C be open about what happened."], ans: "C", exp: "He decides honesty is the best policy ultimately." },
+            { q: "8 The girl would", opts: ["A hide the truth.", "B cheat.", "C be open about what happened."], ans: "C", exp: "She agrees that being open is the right path." }
+        ],
+        act3: [
+            { id: 1, text: "1 an explanation of what an ethical dilemma is", correct: true },
+            { id: 2, text: "2 an example of a dilemma where no one can see you", correct: true },
+            { id: 3, text: "3 a situation where you might decide to cheat", correct: true },
+            { id: 4, text: "4 an example of how you could get hurt", correct: false, exp: "The text does not discuss physical injury to oneself." },
+            { id: 5, text: "5 a situation where you don’t have all the facts you need", correct: true },
+            { id: 6, text: "6 a decision where only one person will probably live", correct: true },
+            { id: 7, text: "7 a situation where someone would probably be happy with your choice", correct: true },
+            { id: 8, text: "8 examples of how we often make decisions", correct: true },
+            { id: 9, text: "9 reasons why some people like making difficult decisions", correct: false, exp: "The text doesn't say people enjoy making these decisions." },
+            { id: 10, text: "10 examples of people who have to make difficult decisions", correct: true }
+        ],
+        act4: [
+            { q: "1 The first example is about finding lots of money that isn’t yours.", ans: "T", exp: "The text mentions finding a wallet with a large amount of cash." },
+            { q: "2 The second example is about whether or not to save the life of a known criminal.", ans: "F", exp: "The text says 'he looks quite similar to a well-known criminal... You can't be sure'." },
+            { q: "3 The third example is about why it’s important to buy presents.", ans: "F", exp: "It's about choosing between ethical and unethical chocolate." },
+            { q: "4 The article says that not everyone can make decisions like this.", ans: "DS", exp: "The text states we all face them, it doesn't say some cannot." },
+            { q: "5 The first dilemma is an example of how we behave when we think someone is watching.", ans: "F", exp: "It explicitly says 'You can't see anyone else around you'." },
+            { q: "6 The second dilemma is about reaching a decision based on an emotional response.", ans: "T", exp: "Panic, fear, and sympathy are the emotional drivers here." },
+            { q: "7 In some jobs, people who make difficult decisions get more money.", ans: "DS", exp: "The text mentions politicians and doctors, but doesn't mention salary." }
+        ],
+        act6: [
+            { q: "1 You should __ the right thing and tell the truth.", opts: ["do", "be"], ans: "do" },
+            { q: "2 Simon __ up to breaking the window.", opts: ["opened", "owned"], ans: "owned" },
+            { q: "3 There’s no point trying to __ the truth.", opts: ["cheat", "hide"], ans: "hide" },
+            { q: "4 Did you think you would __ away with stealing that money?", opts: ["get", "be"], ans: "get" },
+            { q: "5 I have never __ in a test in my life.", opts: ["hidden", "cheated"], ans: "cheated" }
+        ],
+        act7: [
+            { pre: "MARTA I still don’t know what to study at university.<br>SAM I thought you’d already made up your mind about that? You 1", post: " long and hard and decided you wanted to study history.", ans: "thought" },
+            { pre: "MARTA I know, but I’m 2", post: " that now.", ans: "reconsidering" },
+            { pre: "SAM You don’t think it’s the 3", post: " decision?", ans: "right" },
+            { pre: "MARTA No, I think it was the 4", post: " decision. I don’t really enjoy history.", ans: "wrong" },
+            { pre: "SAM Well, you’d better 5", post: " to a decision before the end of the year!", ans: "come" }
+        ],
+        act8: [
+            { pre: "1 At this moment I feel hungry.<br>I feel hungry", post: ".", ans: "now" },
+            { pre: "2 I saw Susan a moment ago.<br>I saw Susan", post: ".", ans: "just now" },
+            { pre: "3 Sometimes I like to go walking alone.<br>I like to go walking alone", post: ".", ans: "now and then" },
+            { pre: "4 I’m going to buy a new laptop because I can finally afford it.<br>I’m going to buy a new laptop", post: " I can afford it.", ans: "now that" },
+            { pre: "5 Do you like to go to soccer matches sometimes?<br>Do you like to go to soccer matches", post: "?", ans: "now and then" }
+        ],
+        act9: [
+            { role: "MARK", text: "Sara, if you see Tim will you tell him I’ll meet him at the sports center at 6 o’clock?" },
+            { role: "SARA", text: "Sure, I <select id='a9-1' class='blue-outline rounded px-2 py-1 mx-1 text-sm bg-slate-700'><option value=''>--</option><option value='tell'>tell</option><option value='’ll tell'>’ll tell</option></select> him if I see him. But why don’t you just text him?", ans: "’ll tell" },
+            { role: "MARK", text: "I <select id='a9-2' class='blue-outline rounded px-2 py-1 mx-1 text-sm bg-slate-700'><option value=''>--</option><option value='’d text'>’d text</option><option value='’ll text'>’ll text</option></select> him if he had a cell phone, but he doesn’t.", ans: "’d text" },
+            { role: "SARA", text: "Has he lost another one? His mom said she <select id='a9-3' class='blue-outline rounded px-2 py-1 mx-1 text-sm bg-slate-700'><option value=''>--</option><option value='won’t'>won’t</option><option value='wouldn’t'>wouldn’t</option></select> buy him any more if he did that again.", ans: "wouldn’t" },
+            { role: "MARK", text: "I know. I don’t think he’s going to tell her. She’ll be really angry if he <select id='a9-4' class='blue-outline rounded px-2 py-1 mx-1 text-sm bg-slate-700'><option value=''>--</option><option value='does'>does</option><option value='did'>did</option></select>!", ans: "does" },
+            { role: "SARA", text: "But what if she asks him where it is? Will he tell a lie?" },
+            { role: "MARK", text: "I don’t know. I think he should just be open about it." },
+            { role: "SARA", text: "If I lost as many phones as Tim, I <select id='a9-5' class='blue-outline rounded px-2 py-1 mx-1 text-sm bg-slate-700'><option value=''>--</option><option value='won’t want'>won’t want</option><option value='wouldn’t want'>wouldn’t want</option></select> another one! They’re too expensive!", ans: "wouldn’t want" }
+        ],
+        act10: [
+            { q: "1 She won’t come __ you buy her a ticket.", opts: ["when", "unless", "as soon as"], ans: "unless" },
+            { q: "2 We’ve changed our mind and we’re going to wait __ midnight.", opts: ["if", "when", "until"], ans: "until" },
+            { q: "3 Can you email me __ you find out the website’s address?", opts: ["when", "unless", "until"], ans: "when" },
+            { q: "4 What will you do __ it rains tomorrow?", opts: ["unless", "if", "as soon as"], ans: "if" },
+            { q: "5 We left __ the concert was over.", opts: ["if", "as soon as", "until"], ans: "as soon as" }
+        ],
+        act11: [
+            { q: "1 We wish we", hint: "can", post: "help you, but we can’t.", ans: "could" },
+            { q: "2 If only the boys", hint: "be", post: "a little bit older.", ans: "were" },
+            { q: "3 I wish I", hint: "not have", post: "a headache.", ans: "didn't have|did not have" },
+            { q: "4 If only the neighbors", hint: "will not play", post: "their music so loud.", ans: "wouldn't play|would not play" },
+            { q: "5 Mark wishes he", hint: "know", post: "how to play the piano.", ans: "knew" }
+        ]
+    };
+
+    // --- Initialization & UI Building ---
+    document.addEventListener("DOMContentLoaded", () => {
+        buildActivity1();
+        buildActivity2();
+        buildActivity3();
+        buildActivity4();
+        buildActivity6();
+        buildActivity7();
+        buildActivity8();
+        buildActivity9();
+        buildActivity10();
+        buildActivity11();
+        
+        // Word count listener
+        document.getElementById('act5-textarea').addEventListener('input', function() {
+            let words = this.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+            document.getElementById('word-count').innerText = `${words} words`;
+            if(words >= 150 && words <= 180) document.getElementById('word-count').className = "absolute bottom-3 right-3 text-xs text-green-400 font-mono";
+            else document.getElementById('word-count').className = "absolute bottom-3 right-3 text-xs text-slate-400 font-mono";
+        });
+    });
+
+    function buildActivity1() {
+        const container = document.getElementById('act1-options');
+        questions.act1.forEach((q) => {
+            container.innerHTML += `
+                <label class="flex items-start space-x-3 cursor-pointer checkbox-container p-2 rounded transition-colors hover:bg-slate-800">
+                    <input type="checkbox" id="a1-cb-${q.id}" class="form-checkbox h-5 w-5 text-blue-500 rounded border-blue-400 bg-slate-900 mt-0.5 blue-outline">
+                    <div class="text-slate-300 w-full p-1 rounded">
+                        ${q.text}
+                        <div id="a1-exp-${q.id}" class="explanation-text">${q.explain || 'Incorrect selection.'}</div>
+                    </div>
+                </label>`;
+        });
+    }
+
+    function buildActivity2() {
+        const container = document.getElementById('act2-options');
+        questions.act2.forEach((q, i) => {
+            let html = `<div class="bg-slate-800 p-4 rounded border border-slate-700"><p class="text-white mb-2 font-semibold">${q.q}</p><div class="space-y-2">`;
+            q.opts.forEach(opt => {
+                let val = opt.charAt(0);
+                html += `
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="radio" name="a2-q${i}" value="${val}" class="form-radio text-[#00d4ff] focus:ring-[#00d4ff] bg-slate-900 border-blue-500 blue-outline">
+                        <span class="text-slate-300">${opt}</span>
+                    </label>`;
+            });
+            html += `<div id="a2-exp-${i}" class="explanation-text">${q.exp}</div></div></div>`;
+            container.innerHTML += html;
+        });
+    }
+
+    function buildActivity3() {
+        const container = document.getElementById('act3-options');
+        questions.act3.forEach((q) => {
+            container.innerHTML += `
+                <label class="flex items-start space-x-3 cursor-pointer checkbox-container p-2 rounded transition-colors hover:bg-slate-800">
+                    <input type="checkbox" id="a3-cb-${q.id}" class="form-checkbox h-5 w-5 text-blue-500 rounded border-blue-400 bg-slate-900 mt-0.5 blue-outline">
+                    <div class="text-slate-300 w-full p-1 rounded">
+                        ${q.text}
+                        <div id="a3-exp-${q.id}" class="explanation-text">${q.exp || 'Review the text carefully; this was/wasn\'t mentioned.'}</div>
+                    </div>
+                </label>`;
+        });
+    }
+
+    function buildActivity4() {
+        const container = document.getElementById('act4-options');
+        questions.act4.forEach((q, i) => {
+            container.innerHTML += `
+                <div class="flex flex-col md:flex-row md:items-center justify-between bg-slate-800 p-3 rounded border border-slate-700">
+                    <span class="text-slate-200 mb-2 md:mb-0 w-full md:w-3/4">${q.q}</span>
+                    <select id="a4-sel-${i}" class="blue-outline rounded px-3 py-1 bg-slate-900 text-white w-full md:w-32">
+                        <option value="">Select</option>
+                        <option value="T">True (T)</option>
+                        <option value="F">False (F)</option>
+                        <option value="DS">Doesn't Say</option>
+                    </select>
+                </div>
+                <div id="a4-exp-${i}" class="explanation-text ml-2 mb-2">${q.exp}</div>`;
+        });
+    }
+
+    function buildActivity6() {
+        const container = document.getElementById('act6-options');
+        questions.act6.forEach((q, i) => {
+            let textParts = q.q.split('__');
+            let sel = `<select id="a6-sel-${i}" class="blue-outline rounded px-2 py-1 mx-2 text-sm bg-slate-800 font-bold text-cyan-300"><option value="">--</option>`;
+            q.opts.forEach(opt => sel += `<option value="${opt}">${opt}</option>`);
+            sel += `</select>`;
+            container.innerHTML += `<div class="bg-slate-800 p-3 rounded border border-slate-700"><p>${textParts[0]}${sel}${textParts[1]}</p></div>`;
+        });
+    }
+
+    function buildActivity7() {
+        const container = document.getElementById('act7-options');
+        questions.act7.forEach((q, i) => {
+            let styledPre = q.pre.replace(/MARTA/g, '<span class="text-blue-400 font-bold">MARTA</span>')
+                                 .replace(/SAM/g, '<span class="text-blue-400 font-bold">SAM</span>');
+            container.innerHTML += `
+                <div class="mb-4">
+                    ${styledPre}
+                    <input type="text" id="a7-txt-${i}" class="blue-outline rounded px-2 py-1 mx-1 text-sm bg-slate-900 w-32 text-center text-cyan-300" autocomplete="off">
+                    ${q.post}
+                </div>`;
+        });
+    }
+
+    function buildActivity8() {
+        const container = document.getElementById('act8-options');
+        questions.act8.forEach((q, i) => {
+            container.innerHTML += `
+                <div class="bg-slate-800 p-4 rounded border border-slate-700">
+                    <p class="text-slate-400 text-sm mb-2">${q.pre.split('<br>')[0]}</p>
+                    <p class="text-white">${q.pre.split('<br>')[1]} <input type="text" id="a8-txt-${i}" class="blue-outline rounded px-2 py-1 mx-1 bg-slate-900 text-cyan-300 w-40 text-center" autocomplete="off">${q.post}</p>
+                </div>`;
+        });
+    }
+
+    function buildActivity9() {
+        const container = document.getElementById('act9-options');
+        questions.act9.forEach((q) => {
+            container.innerHTML += `<div class="mb-2"><span class="text-blue-400 font-bold w-16 inline-block">${q.role}</span> <span class="text-slate-200">${q.text}</span></div>`;
+        });
+    }
+
+    function buildActivity10() {
+        const container = document.getElementById('act10-options');
+        questions.act10.forEach((q, i) => {
+            let textParts = q.q.split('__');
+            let sel = `<select id="a10-sel-${i}" class="blue-outline rounded px-2 py-1 mx-2 text-sm bg-slate-800 font-bold text-cyan-300"><option value="">--</option>`;
+            q.opts.forEach(opt => sel += `<option value="${opt}">${opt}</option>`);
+            sel += `</select>`;
+            container.innerHTML += `<div class="bg-slate-800 p-3 rounded border border-slate-700"><p>${textParts[0]}${sel}${textParts[1]}</p></div>`;
+        });
+    }
+
+    function buildActivity11() {
+        const container = document.getElementById('act11-options');
+        questions.act11.forEach((q, i) => {
+            container.innerHTML += `
+                <div class="bg-slate-800 p-3 rounded border border-slate-700 flex flex-wrap items-center">
+                    <span class="mr-2">${q.q}</span>
+                    <span class="text-slate-400 text-sm mr-2">(${q.hint})</span>
+                    <input type="text" id="a11-txt-${i}" class="blue-outline rounded px-2 py-1 mx-1 bg-slate-900 text-cyan-300 w-32 text-center" autocomplete="off">
+                    <span class="ml-2">${q.post}</span>
+                </div>`;
+        });
+    }
+
+    // --- Logic Functions ---
+    function toggleReadingText() {
+        const el = document.getElementById('reading-text-collapsible');
+        el.classList.toggle('hidden');
+    }
+
+    function updateProgress() {
+        const progress = (currentSection / TOTAL_SECTIONS) * 100;
+        document.getElementById('progress-bar').style.width = `${progress}%`;
+    }
+
+    function navTo(index) {
+        document.querySelectorAll('.activity-section').forEach(el => el.classList.remove('active'));
+        document.getElementById(`sec-${index}`).classList.add('active');
+        currentSection = index;
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextSection() {
+        if(currentSection === 0) {
+            state.name = document.getElementById('student-name').value;
+            state.date = document.getElementById('exam-date').value;
+        }
+        if (currentSection < TOTAL_SECTIONS) navTo(currentSection + 1);
+    }
+
+    function prevSection() {
+        if (currentSection > 0) navTo(currentSection - 1);
+    }
+
+    function markCheckedBtn(num) {
+        const btn = document.getElementById(`btn-check-${num}`);
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fas fa-lock mr-2 text-slate-400"></i> Checked`;
+        btn.classList.replace('bg-slate-700', 'bg-slate-800');
+        btn.classList.replace('hover:bg-slate-600', 'hover:bg-slate-800');
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+    }
+
+    function checkActivity(num) {
+        if (state.scores[`act${num}`].checked) return;
+        state.scores[`act${num}`].checked = true;
+        markCheckedBtn(num);
+
+        let earned = 0;
+
+        if (num === 1) {
+            questions.act1.forEach(q => {
+                const cb = document.getElementById(`a1-cb-${q.id}`);
+                cb.disabled = true;
+                const isChecked = cb.checked;
+                const wrapper = cb.nextElementSibling;
+                const exp = document.getElementById(`a1-exp-${q.id}`);
+                
+                if (isChecked && q.correct) {
+                    earned++;
+                    wrapper.classList.add('correct-answer');
+                } else if (isChecked && !q.correct) {
+                    earned--;
+                    wrapper.classList.add('wrong-answer');
+                    exp.style.display = 'block';
+                } else if (!isChecked && q.correct) {
+                    exp.style.display = 'block';
+                }
+            });
+            if (earned < 0) earned = 0;
+            state.scores.act1.earned = earned;
+        }
+
+        else if (num === 2) {
+            questions.act2.forEach((q, i) => {
+                const radios = document.getElementsByName(`a2-q${i}`);
+                let val = '';
+                radios.forEach(r => { r.disabled = true; if(r.checked) val = r.value; });
+                const exp = document.getElementById(`a2-exp-${i}`);
+                if (val === q.ans) {
+                    earned++;
+                    exp.parentElement.parentElement.classList.add('correct-answer');
+                } else {
+                    exp.parentElement.parentElement.classList.add('wrong-answer');
+                    exp.style.display = 'block';
+                    exp.innerHTML += ` (Correct: ${q.ans})`;
+                }
+            });
+            state.scores.act2.earned = earned;
+        }
+
+        else if (num === 3) {
+            questions.act3.forEach(q => {
+                const cb = document.getElementById(`a3-cb-${q.id}`);
+                cb.disabled = true;
+                const isChecked = cb.checked;
+                const wrapper = cb.nextElementSibling;
+                const exp = document.getElementById(`a3-exp-${q.id}`);
+                
+                if (isChecked && q.correct) {
+                    earned++;
+                    wrapper.classList.add('correct-answer');
+                } else if (isChecked && !q.correct) {
+                    earned--;
+                    wrapper.classList.add('wrong-answer');
+                    exp.style.display = 'block';
+                } else if (!isChecked && q.correct) {
+                    exp.style.display = 'block';
+                }
+            });
+            if (earned < 0) earned = 0;
+            state.scores.act3.earned = earned;
+        }
+
+        else if (num === 4) {
+            questions.act4.forEach((q, i) => {
+                const sel = document.getElementById(`a4-sel-${i}`);
+                sel.disabled = true;
+                const exp = document.getElementById(`a4-exp-${i}`);
+                if (sel.value === q.ans) {
+                    earned++;
+                    sel.classList.add('correct-answer');
+                } else {
+                    sel.classList.add('wrong-answer');
+                    exp.style.display = 'block';
+                    exp.innerHTML += ` (Correct: ${q.ans})`;
+                }
+            });
+            state.scores.act4.earned = earned;
+        }
+
+        else if (num === 5) {
+            const ta = document.getElementById('act5-textarea');
+            ta.disabled = true;
+            const text = ta.value.trim();
+            const words = text.split(/\s+/).filter(w => w.length>0);
+            const fb = document.getElementById('act5-feedback');
+            
+            let score = 20;
+            if (words.length < 50) {
+                score = 0;
+                fb.innerText = "Answer too short. Need at least 50 words to score, ideally 150-180.";
+            } else {
+                let mistakes = 0;
+                const sentences = text.match(/[^\.!\?]+[\.!\?]+/g) || [];
+                sentences.forEach(s => {
+                    let t = s.trim();
+                    if(t.length > 0 && t[0] !== t[0].toUpperCase()) mistakes++;
+                });
+                let lowerI = (text.match(/\b(i)\b/g) || []).length;
+                mistakes += lowerI;
+                
+                // Instructions check
+                const keywords = ['should', 'would', 'advice', 'friend', 'decision', 'think', 'do'];
+                let kwCount = keywords.filter(kw => text.toLowerCase().includes(kw)).length;
+                if(kwCount < 2) {
+                    score = 0;
+                    fb.innerText = "You did not answer according to the instructions (giving advice, stating what you would do). 0 pts.";
+                } else {
+                    score -= mistakes;
+                    if(words.length < 120 || words.length > 200) score -= 5;
+                    if(score < 0) score = 0;
+                    fb.innerText = `You wrote ${words.length} words. Found approx ${mistakes} basic capitalization/punctuation errors. Assessed Score: ${score}/20.`;
+                }
+            }
+            fb.style.display = 'block';
+            if(score > 10) ta.classList.add('correct-answer'); else ta.classList.add('wrong-answer');
+            state.scores.act5.earned = score;
+        }
+
+        else if (num === 6) {
+            questions.act6.forEach((q, i) => {
+                const sel = document.getElementById(`a6-sel-${i}`);
+                sel.disabled = true;
+                if (sel.value === q.ans) {
+                    earned++;
+                    sel.classList.add('correct-answer');
+                } else {
+                    sel.classList.add('wrong-answer');
+                    let p = document.createElement('span');
+                    p.className = 'text-red-400 text-sm ml-2';
+                    p.innerText = `(Correct: ${q.ans})`;
+                    sel.parentNode.appendChild(p);
+                }
+            });
+            state.scores.act6.earned = earned;
+        }
+
+        else if (num === 7) {
+            questions.act7.forEach((q, i) => {
+                const txt = document.getElementById(`a7-txt-${i}`);
+                txt.disabled = true;
+                if (txt.value.trim().toLowerCase() === q.ans.toLowerCase()) {
+                    earned++;
+                    txt.classList.add('correct-answer');
+                } else {
+                    txt.classList.add('wrong-answer');
+                    txt.value = txt.value + ` ❌ (${q.ans})`;
+                }
+            });
+            state.scores.act7.earned = earned;
+        }
+
+        else if (num === 8) {
+            questions.act8.forEach((q, i) => {
+                const txt = document.getElementById(`a8-txt-${i}`);
+                txt.disabled = true;
+                if (txt.value.trim().toLowerCase() === q.ans.toLowerCase()) {
+                    earned += 2;
+                    txt.classList.add('correct-answer');
+                } else {
+                    txt.classList.add('wrong-answer');
+                    txt.value = txt.value + ` ❌ (${q.ans})`;
+                }
+            });
+            state.scores.act8.earned = earned;
+        }
+
+        else if (num === 9) {
+            for(let i=1; i<=5; i++){
+                const sel = document.getElementById(`a9-${i}`);
+                sel.disabled = true;
+                const ans = questions.act9.filter(q => q.ans)[i-1].ans;
+                if (sel.value === ans) {
+                    earned += 2;
+                    sel.classList.add('correct-answer');
+                } else {
+                    sel.classList.add('wrong-answer');
+                    let p = document.createElement('span');
+                    p.className = 'text-red-400 text-sm ml-2 block';
+                    p.innerText = `(Correct: ${ans})`;
+                    sel.parentNode.appendChild(p);
+                }
+            }
+            state.scores.act9.earned = earned;
+        }
+
+        else if (num === 10) {
+            questions.act10.forEach((q, i) => {
+                const sel = document.getElementById(`a10-sel-${i}`);
+                sel.disabled = true;
+                if (sel.value === q.ans) {
+                    earned++;
+                    sel.classList.add('correct-answer');
+                } else {
+                    sel.classList.add('wrong-answer');
+                    let p = document.createElement('span');
+                    p.className = 'text-red-400 text-sm ml-2';
+                    p.innerText = `(Correct: ${q.ans})`;
+                    sel.parentNode.appendChild(p);
+                }
+            });
+            state.scores.act10.earned = earned;
+        }
+
+        else if (num === 11) {
+            questions.act11.forEach((q, i) => {
+                const txt = document.getElementById(`a11-txt-${i}`);
+                txt.disabled = true;
+                const v = txt.value.trim().toLowerCase();
+                const validAns = q.ans.toLowerCase().split('|');
+                if (validAns.includes(v)) {
+                    earned += 2;
+                    txt.classList.add('correct-answer');
+                } else {
+                    txt.classList.add('wrong-answer');
+                    txt.value = txt.value + ` ❌ (${validAns[0]})`;
+                }
+            });
+            state.scores.act11.earned = earned;
+        }
+    }
+
+    function submitExam() {
+        // Ensure all are checked
+        for(let i=1; i<=11; i++) checkActivity(i);
+        
+        let totalEarned = 0;
+        let totalMax = 0;
+        
+        let cats = {
+            Listening: { earned: 0, max: 15 },
+            Reading: { earned: 0, max: 15 },
+            Writing: { earned: 0, max: 20 },
+            Vocabulary: { earned: 0, max: 20 },
+            Grammar: { earned: 0, max: 25 }
+        };
+
+        cats.Listening.earned = state.scores.act1.earned + state.scores.act2.earned;
+        cats.Reading.earned = state.scores.act3.earned + state.scores.act4.earned;
+        cats.Writing.earned = state.scores.act5.earned;
+        cats.Vocabulary.earned = state.scores.act6.earned + state.scores.act7.earned + state.scores.act8.earned;
+        cats.Grammar.earned = state.scores.act9.earned + state.scores.act10.earned + state.scores.act11.earned;
+
+        for (let key in cats) {
+            totalEarned += cats[key].earned;
+            totalMax += cats[key].max;
+        }
+
+        document.getElementById('results-name-date').innerText = `Student: ${state.name || 'Anonymous'} | Date: ${state.date || 'Not set'}`;
+        document.getElementById('total-score-display').innerText = `${totalEarned} / ${totalMax}`;
+        
+        let chartsHTML = '';
+        for (let key in cats) {
+            let pct = (cats[key].earned / cats[key].max) * 100;
+            let color = pct > 80 ? 'bg-green-500' : pct > 50 ? 'bg-yellow-500' : 'bg-red-500';
+            chartsHTML += `
+                <div>
+                    <div class="flex justify-between text-sm text-slate-300 mb-1">
+                        <span>${key}</span>
+                        <span>${cats[key].earned}/${cats[key].max} (${Math.round(pct)}%)</span>
+                    </div>
+                    <div class="w-full bg-slate-700 rounded h-4">
+                        <div class="${color} chart-bar" style="width: ${pct}%"></div>
+                    </div>
+                </div>`;
+        }
+        document.getElementById('charts-container').innerHTML = chartsHTML;
+
+        generateRecommendations(cats);
+        navTo(12);
+    }
+
+    function generateRecommendations(cats) {
+        let recs = [];
+        
+        // 1 & 2. Listening
+        let listPct = cats.Listening.earned / cats.Listening.max;
+        if(listPct < 0.6) {
+            recs.push("Listening Detail: Practice listening for specific negative context cues (e.g., didn't, wouldn't) in hypothetical situations.");
+            recs.push("Listening Inference: Work on identifying the speaker's true intentions versus their initial reactions.");
+        } else {
+            recs.push("Listening: Excellent job grasping the details of the audio. Continue practicing with faster native dialogues.");
+            recs.push("Listening: Your inference skills are solid. Try listening to podcasts about ethical dilemmas to challenge yourself further.");
+        }
+
+        // 3 & 4. Reading
+        let readPct = cats.Reading.earned / cats.Reading.max;
+        if(readPct < 0.7) {
+            recs.push("Reading Scan: Read texts carefully to distinguish between explicit facts and 'Doesn't Say' options.");
+            recs.push("Reading Comprehension: Focus on paragraphs that contain hypothetical situations (like the boat dilemma) to understand nuances.");
+        } else {
+            recs.push("Reading: Great reading comprehension. You easily distinguish between true, false, and omitted facts.");
+            recs.push("Reading: To improve further, practice speed-reading while retaining the main idea of complex academic texts.");
+        }
+
+        // 5. Writing
+        if(cats.Writing.earned < 12) {
+            recs.push("Writing Structure: Focus on writing complete sentences with correct capitalization and punctuation.");
+            recs.push("Writing Content: Always double-check that you have answered all the bullet points in the prompt.");
+        } else {
+            recs.push("Writing: Good structure and flow in your advice. Continue expanding your vocabulary to express complex ideas.");
+            recs.push("Writing: Try incorporating more advanced conditional clauses (e.g., 'If I had been in that situation...') into your writing.");
+        }
+
+        // 6. Vocabulary & Grammar (combine for last two)
+        let vocabPct = cats.Vocabulary.earned / cats.Vocabulary.max;
+        if(vocabPct < 0.7) recs.push("Vocabulary: Review phrases with 'now' (e.g., now and then, just now) and phrasal verbs (own up to).");
+        else recs.push("Vocabulary: Strong grasp of unit vocabulary. Keep reading extensively to discover new idiomatic expressions.");
+
+        let gramPct = cats.Grammar.earned / cats.Grammar.max;
+        if(gramPct < 0.7) recs.push("Grammar: Review conditional sentences (1st, 2nd) and time clauses (unless, until, as soon as).");
+        else recs.push("Grammar: Excellent command of conditionals and wish clauses. You're ready for advanced subjunctive moods.");
+
+        const ul = document.getElementById('recommendations-list');
+        ul.innerHTML = '';
+        recs.slice(0,8).forEach(r => {
+            ul.innerHTML += `<li>${r}</li>`;
+        });
+    }
+
+    function reviewExam() {
+        navTo(1);
+    }
+</script>
+</body>
+</html>
